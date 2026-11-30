@@ -34,10 +34,10 @@ jobs:
           unzip -q tool/materials/26.60-material.json.zip -d /tmp/vanilla
           python naresh.py setup --vanilla /tmp/vanilla/26.60-material.json
 
-      - name: Build all platforms
-        run: python naresh.py pack -p all
+      - name: Build Android pack
+        run: python naresh.py pack -p android
 
       - uses: actions/upload-artifact@v4
         with:
-          name: naresh-renderdragon-all
+          name: naresh-renderdragon-android
           path: build/*.mcpack

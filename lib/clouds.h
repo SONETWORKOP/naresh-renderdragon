@@ -97,7 +97,7 @@ highp vec3 nrsSoftCloudLayers(
     outc = mix(outc, cloud, alpha);
   }
 
-  #if NRS_CLOUD_LAYER2 > 0.0
+  if (NRS_CLOUD_LAYER2 > 0.001) {
     highp float t2 = 1.0/(max(dy, 0.0) + 0.42);
     highp vec2 p2 = d.xz*t2*(NRS_CLOUD_SCALE*1.7) + time*NRS_CLOUD_SPEED*0.55 + vec2(23.0, 71.0);
     float d2 = nrsCloudDensity(p2, cover + 0.12);
@@ -108,7 +108,7 @@ highp vec3 nrsSoftCloudLayers(
       c2 = nrsCloudCyanEdge(c2, a2, S.y);
       outc = mix(outc, c2, a2*(1.0 - alpha*0.5));
     }
-  #endif
+  }
 
   #if NRS_CIRRUS
     if (q > 0.75) {

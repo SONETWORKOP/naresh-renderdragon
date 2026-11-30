@@ -32,3 +32,45 @@ name = "Medium"
 folder = "medium"
 define = "QUALITY_MEDIUM"
 materials = []
+
+[[subpack]]
+name = "Featherlight Clouds"
+folder = "featherlight"
+define = "FEATHERLIGHT_CLOUDS"
+materials = ["Sky"]
+
+[[subpack]]
+name = "Reimagined Clouds 2.0"
+folder = "reimagined"
+define = "REIMAGINED_CLOUDS"
+materials = ["Sky"]
+
+[[subpack]]
+name = "Silver Drift Clouds"
+folder = "silver_drift"
+define = "SILVER_DRIFT_CLOUDS"
+materials = ["Sky"]
+
+[[subpack]]
+name = "Pixel Cumulus Clouds"
+folder = "pixel_cumulus"
+define = "PIXEL_CUMULUS_CLOUDS"
+materials = ["Sky"]
+
+[[subpack]]
+name = "Cottoncloud Classics"
+folder = "cottoncloud"
+define = "COTTONCLOUD_CLOUDS"
+materials = ["Sky"]
+
+[[subpack]]
+name = "Naresh Painted Clouds"
+folder = "naresh_painted"
+define = "NARESH_PAINTED_CLOUDS"
+materials = ["Sky"]
+
+[[subpack]]
+name = "Silk Horizon Clouds"
+folder = "silk_horizon"
+define = "SILK_HORIZON_CLOUDS"
+materials = ["Sky"]

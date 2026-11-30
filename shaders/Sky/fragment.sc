@@ -5,6 +5,8 @@
 #include <bgfx_shader.sh>
 
 #ifndef INSTANCING
+  #define NRS_AURORA_TEX
+  SAMPLER2D_AUTOREG(s_NoiseVoxel);
   #include <naresh.sh>
 
   uniform vec4 ViewPositionAndTime;

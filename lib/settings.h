@@ -38,11 +38,49 @@
 #define NRS_MOON_SIZE 0.075        // big moon, 0.0045 would be the real size
 #define NRS_MOON_GLOW 1.0          // 0 switches the glow off
 #define NRS_MOON_POWER_DISC 2.4    // brightness of the moon disc
+
+// sunrise and sunset colours from CraftEdge. Dawn is the original HSPE palette,
+// dusk is the warm YSS horizon. The sun/moon light uses the same two colours.
+#define NRS_DAWN_ZENITH_COL  vec3(0.10, 0.40, 0.70)
+#define NRS_DAWN_HORIZON_COL vec3(3.00, 0.40, 0.40)
+#define NRS_DAWN_EDGE_COL    vec3(2.00, 0.80, 0.80)
+#define NRS_SUNSET_HORIZON   vec3(1.00, 0.55, 0.20)
+#define NRS_SUNSET_EDGE      vec3(1.00, 0.50, 0.20)
+#define NRS_DAWN_SUNLIGHT_COL vec3(1.00, 0.40, 0.10)
+#define NRS_NOON_SUNLIGHT_COL vec3(1.00, 0.75, 0.57)
+
+// ---- ground reflection (sky mirror on flat ground) ----
+#define NRS_GROUND_REFL 0.40       // 0 switches it off, 0.3 subtle, 0.7 strong
+#define NRS_GROUND_REFL_FRESNEL 0.04
+#define NRS_GROUND_REFL_DISTANCE 128.0
+
+// ---- clouds ----
 #define NRS_CLOUDS 1               // 0 switches the clouds off
+#define NRS_CLOUD_STYLE 0          // 0 soft, 1 feather, 2 reimagined, 3 silver, 4 pixel, 5 messy, 6 silk
 #define NRS_CLOUD_COVER 0.53       // lower is more clouds
 #define NRS_CLOUD_SCALE 0.95       // lower is bigger clouds
 #define NRS_CLOUD_SPEED vec2(0.02, 0.05)
 #define NRS_CIRRUS 1               // thin high clouds
+#define NRS_CLOUD_LAYER2 0.0       // second layer strength for silver/silk
+#define NRS_CLOUD_OPACITY 0.95
+
+// cloud palette, ported from CraftEdge
+#define NRS_CLOUD_DAY_LIT_COL      vec3(1.20, 1.14, 1.02)
+#define NRS_CLOUD_DAY_SHADOW_COL   vec3(0.28, 0.36, 0.54)
+#define NRS_CLOUD_SUNRISE_LIT_COL  vec3(1.85, 0.92, 0.55)
+#define NRS_CLOUD_SUNRISE_SHADOW_COL vec3(0.38, 0.13, 0.36)
+#define NRS_CLOUD_SUNSET_LIT_COL   vec3(1.90, 0.70, 0.25)
+#define NRS_CLOUD_SUNSET_SHADOW_COL vec3(0.32, 0.10, 0.24)
+#define NRS_CLOUD_NIGHT_LIT_COL    vec3(0.18, 0.32, 0.46)
+#define NRS_CLOUD_NIGHT_SHADOW_COL vec3(0.02, 0.05, 0.11)
+#define NRS_CLOUD_RAIN_LIT_COL     vec3(0.52, 0.58, 0.68)
+#define NRS_CLOUD_RAIN_SHADOW_COL  vec3(0.18, 0.22, 0.30)
+#define NRS_CLOUD_CYAN_COL         vec3(0.22, 0.82, 1.00)
+#define NRS_CLOUD_CYAN_EDGE_NIGHT  0.46
+#define NRS_CLOUD_CYAN_EDGE_DAY    0.07
+#define NRS_CLOUD_DUSK_RANGE 0.50
+#define NRS_CLOUD_BRIGHTNESS 1.0
+
 #define NRS_NIGHT_SKY 1            // purple band of dust and gas with stars, only at night
 #define NRS_NIGHT_SKY_POWER 1.0
 #define NRS_NIGHT_BAND_WIDTH 2.2   // thickness of the purple band, 1.0 is thin
@@ -51,6 +89,10 @@
 #define NRS_STARS 1                // own stars (the stars of the game are switched off)
 #define NRS_AURORA 1               // northern lights at night
 #define NRS_AURORA_POWER 1.0
+#define NRS_AURORA_TEX_LAYERS 10   // textured curtain layers
+#define NRS_AURORA_TEX 1.15
+#define NRS_AURORA_TEX_COL1 vec3(0.45, 5.5, 10.0)
+#define NRS_AURORA_TEX_COL2 vec3(0.12, 2.6, 7.5)
 
 // ---- rain (everything here works only while it rains) ----
 #define NRS_RAIN 1
@@ -126,6 +168,51 @@
   #define NRS_CLOUD_OCTAVES 5.0
   #undef NRS_AURORA_STEPS
   #define NRS_AURORA_STEPS 10.0
+#endif
+
+// ---- cloud subpacks, ported from CraftEdge ----
+#ifdef FEATHERLIGHT_CLOUDS
+  #define NRS_CLOUD_STYLE 1
+  #undef NRS_CLOUD_OCTAVES
+  #define NRS_CLOUD_OCTAVES 3.0
+  #undef NRS_CIRRUS
+  #define NRS_CIRRUS 0
+  #undef NRS_CLOUD_OPACITY
+  #define NRS_CLOUD_OPACITY 0.82
+#endif
+
+#ifdef REIMAGINED_CLOUDS
+  #define NRS_CLOUD_STYLE 2
+  #undef NRS_CLOUD_OPACITY
+  #define NRS_CLOUD_OPACITY 0.96
+#endif
+
+#ifdef SILVER_DRIFT_CLOUDS
+  #define NRS_CLOUD_STYLE 3
+  #undef NRS_CLOUD_OCTAVES
+  #define NRS_CLOUD_OCTAVES 5.0
+  #define NRS_CLOUD_LAYER2 0.45
+#endif
+
+#ifdef PIXEL_CUMULUS_CLOUDS
+  #define NRS_CLOUD_STYLE 4
+#endif
+
+#ifdef NARESH_PAINTED_CLOUDS
+  #define NRS_CLOUD_STYLE 5
+  #undef NRS_CLOUD_OCTAVES
+  #define NRS_CLOUD_OCTAVES 5.0
+  #undef NRS_CIRRUS
+  #define NRS_CIRRUS 1
+#endif
+
+#ifdef SILK_HORIZON_CLOUDS
+  #define NRS_CLOUD_STYLE 6
+  #undef NRS_CLOUD_OCTAVES
+  #define NRS_CLOUD_OCTAVES 5.0
+  #undef NRS_CIRRUS
+  #define NRS_CIRRUS 0
+  #define NRS_CLOUD_LAYER2 0.55
 #endif
 
 #endif

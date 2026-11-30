@@ -1,0 +1,43 @@
+name: Build shader pack
+
+on:
+  push:
+    branches: [main, craftedge-features]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install lazurite
+        run: pip install -r requirements.txt
+
+      - name: Download shaderc
+        run: |
+          mkdir -p tools
+          curl -L --fail \
+            -H "Accept: application/octet-stream" \
+            -H "User-Agent: naresh-renderdragon-build" \
+            https://api.github.com/repos/devendrn/newb-shader/releases/assets/186072267 \
+            -o tools/shaderc
+          chmod +x tools/shaderc
+
+      - name: Unpack vanilla materials
+        run: |
+          mkdir -p /tmp/vanilla
+          unzip -q tool/materials/26.60-material.json.zip -d /tmp/vanilla
+          python naresh.py setup --vanilla /tmp/vanilla/26.60-material.json
+
+      - name: Build all platforms
+        run: python naresh.py pack -p all
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: naresh-renderdragon-all
+          path: build/*.mcpack

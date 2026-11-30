@@ -287,6 +287,14 @@ vec4 nrsTerrainShade(
               lit += nrsReflectSky(V, N, S, time, rain)*(skyL*F);
               lit += nrsSunSpec(N, V, L, sunCol*shadow, 0.08, vec3_splat(0.04));
             }
+            #if NRS_GROUND_REFL > 0.0
+              if (!isSmooth && N.y > 0.9) {
+                float reflFade = saturate(1.0 - length(wpos)/NRS_GROUND_REFL_DISTANCE);
+                float reflWet = mix(1.0, 0.25, rain);
+                float Fg = nrsFresnel(NRS_GROUND_REFL_FRESNEL, NoV);
+                lit += nrsReflectSky(V, N, S, time, rain)*(skyL*Fg*NRS_GROUND_REFL*reflFade*reflWet);
+              }
+            #endif
           #endif
 
           // rain: the ground gets wet, darker, and puddles reflect the sky

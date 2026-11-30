@@ -13,10 +13,15 @@ highp vec3 nrsSkyBase(highp vec3 d, highp vec3 S, float rain) {
   float day = nrsDayAmt(sy);
   float dusk = nrsDuskAmt(sy);
 
+  float sunsetSide = smoothstep(-0.15, 0.15, -S.x);
+  float sunriseSide = 1.0 - sunsetSide;
   vec3 zen = mix(vec3(0.003, 0.006, 0.022), vec3(0.16, 0.36, 0.85), day);
   vec3 hor = mix(vec3(0.012, 0.022, 0.055), vec3(0.62, 0.78, 1.0)*1.05, day);
-  zen = mix(zen, vec3(0.07, 0.10, 0.30), dusk*0.85);
-  hor = mix(hor, vec3(1.25, 0.50, 0.20), dusk*0.85);
+
+  float dawn = dusk*(1.0 - rain);
+  zen = mix(zen, NRS_DAWN_ZENITH_COL, dawn*sunriseSide*0.72);
+  hor = mix(hor, NRS_DAWN_HORIZON_COL, dawn*sunriseSide);
+  hor = mix(hor, NRS_SUNSET_HORIZON, dawn*sunsetSide);
 
   float h = saturate(d.y);
   highp vec3 col = mix(zen, hor, pow(1.0 - h, 3.2));
@@ -26,7 +31,8 @@ highp vec3 nrsSkyBase(highp vec3 d, highp vec3 S, float rain) {
   highp vec2 sxz = S.xz/max(length(S.xz), 0.0001);
   float side = nrsSq(saturate(dot(dxz, sxz)*0.5 + 0.5));
   float f = dusk*(0.25 + 0.75*side)*pow(1.0 - h, 1.2);
-  col = mix(col, vec3(1.3, 0.45, 0.28), f*0.55);
+  vec3 sideCol = mix(NRS_SUNSET_EDGE, NRS_DAWN_EDGE_COL, sunriseSide);
+  col = mix(col, sideCol, f*0.55);
 
   // rain: a grey sky, darker when the sun is down
   vec3 grey = mix(vec3(0.26, 0.29, 0.34), vec3(0.50, 0.53, 0.57), pow(1.0 - h, 2.0))*(0.10 + 0.90*day);
@@ -110,6 +116,47 @@ highp vec3 nrsAurora(highp vec3 d, highp vec3 S, highp float time, float rain) {
   return acc*(night*vis*NRS_AURORA_POWER);
 }
 
+#ifdef NRS_AURORA_TEX
+highp vec3 nrsAuroraTex(highp vec3 d, highp vec3 S, highp float t, float rain) {
+  float night = (1.0 - smoothstep(-0.30, -0.08, S.y))*(1.0 - rain);
+  float vis = smoothstep(0.03, 0.25, d.y);
+  if (night*vis < 0.003) {
+    return vec3_splat(0.0);
+  }
+
+  highp vec3 v = normalize(vec3(d.x, max(d.y, 0.03), d.z));
+  v.xz /= max(v.y, 0.0001);
+  vec2 cam = vec2_splat(0.0);
+
+  highp vec3 acc = vec3_splat(0.0);
+  const int sampleCountP = NRS_AURORA_TEX_LAYERS + 10;
+  float dither = fract(sin(dot(v.xy, vec2(12.9898, 78.233)))*43758.5453);
+  float ditherM = dither + 5.0;
+  float animate = t*0.001;
+
+  for (int i = 0; i < NRS_AURORA_TEX_LAYERS; i++) {
+    float current = (float(i) + ditherM)/float(sampleCountP);
+    current *= current;
+
+    vec2 planePos = v.xz*(0.8 + current)*11.0 + cam;
+    planePos = floor(planePos)*0.0007;
+
+    float n = texture2D(s_NoiseVoxel, planePos).b;
+    n = 1.0 - 2.0*abs(n - 0.5);
+    n = n*n; n = n*n; n = n*n; n = n*n;
+    float n2 = texture2D(s_NoiseVoxel, planePos*100.0 + animate).b;
+    n *= sqrt(max(n2, 0.0));
+
+    float currentM = 1.0 - current;
+    acc += n*currentM*mix(NRS_AURORA_TEX_COL1, NRS_AURORA_TEX_COL2,
+                          currentM*currentM*currentM*currentM);
+  }
+
+  acc *= 1.3/float(NRS_AURORA_TEX_LAYERS);
+  return acc*(night*vis);
+}
+#endif
+
 // the night sky: a purple band of dust and gas across the sky with stars in it.
 // The colours are written as display colours and turned to linear light at the end.
 highp vec3 nrsNightSky(highp vec3 d, highp vec3 S, highp float time, float rain) {
@@ -183,7 +230,11 @@ highp vec3 nrsSkyFull(highp vec3 d, highp vec3 S, highp float time, float q, flo
 
   #if NRS_AURORA
     if (q > 0.75) {
-      col += nrsAurora(d, S, time, rain);
+      #ifdef NRS_AURORA_TEX
+        col += NRS_AURORA_TEX*nrsAuroraTex(d, S, time, rain)*NRS_AURORA_POWER;
+      #else
+        col += nrsAurora(d, S, time, rain);
+      #endif
     }
   #endif
 

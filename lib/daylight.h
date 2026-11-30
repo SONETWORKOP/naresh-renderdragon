@@ -31,8 +31,8 @@ highp vec3 nrsSunTrue(float tod) {
 
 // light of the sun, warm and weak when it is low
 vec3 nrsSunColor(float sy) {
-  float t = smoothstep(0.0, 0.5, sy);
-  vec3 c = mix(vec3(1.0, 0.38, 0.12), vec3(1.10, 0.98, 0.84), t);
+  float t = smoothstep(0.0, 0.50, sy);
+  vec3 c = mix(NRS_DAWN_SUNLIGHT_COL, NRS_NOON_SUNLIGHT_COL, t);
   return c*(NRS_SUN_POWER*smoothstep(-0.04, 0.16, sy));
 }
 

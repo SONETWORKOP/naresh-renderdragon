@@ -231,7 +231,7 @@ highp vec3 nrsSkyFull(highp vec3 d, highp vec3 S, highp float time, float q, flo
   #if NRS_AURORA
     if (q > 0.75) {
       #ifdef NRS_AURORA_TEX
-        col += NRS_AURORA_TEX*nrsAuroraTex(d, S, time, rain)*NRS_AURORA_POWER;
+        col += NRS_AURORA_TEX_POWER*nrsAuroraTex(d, S, time, rain)*NRS_AURORA_POWER;
       #else
         col += nrsAurora(d, S, time, rain);
       #endif

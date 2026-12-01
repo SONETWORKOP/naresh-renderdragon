@@ -90,7 +90,7 @@
 #define NRS_AURORA 1               // northern lights at night
 #define NRS_AURORA_POWER 1.0
 #define NRS_AURORA_TEX_LAYERS 10   // textured curtain layers
-#define NRS_AURORA_TEX 1.15
+#define NRS_AURORA_TEX_POWER 1.15
 #define NRS_AURORA_TEX_COL1 vec3(0.45, 5.5, 10.0)
 #define NRS_AURORA_TEX_COL2 vec3(0.12, 2.6, 7.5)
 

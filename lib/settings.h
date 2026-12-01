@@ -172,6 +172,7 @@
 
 // ---- cloud subpacks, ported from CraftEdge ----
 #ifdef FEATHERLIGHT_CLOUDS
+  #undef NRS_CLOUD_STYLE
   #define NRS_CLOUD_STYLE 1
   #undef NRS_CLOUD_OCTAVES
   #define NRS_CLOUD_OCTAVES 3.0
@@ -182,23 +183,28 @@
 #endif
 
 #ifdef REIMAGINED_CLOUDS
+  #undef NRS_CLOUD_STYLE
   #define NRS_CLOUD_STYLE 2
   #undef NRS_CLOUD_OPACITY
   #define NRS_CLOUD_OPACITY 0.96
 #endif
 
 #ifdef SILVER_DRIFT_CLOUDS
+  #undef NRS_CLOUD_STYLE
   #define NRS_CLOUD_STYLE 3
   #undef NRS_CLOUD_OCTAVES
   #define NRS_CLOUD_OCTAVES 5.0
+  #undef NRS_CLOUD_LAYER2
   #define NRS_CLOUD_LAYER2 0.45
 #endif
 
 #ifdef PIXEL_CUMULUS_CLOUDS
+  #undef NRS_CLOUD_STYLE
   #define NRS_CLOUD_STYLE 4
 #endif
 
 #ifdef NARESH_PAINTED_CLOUDS
+  #undef NRS_CLOUD_STYLE
   #define NRS_CLOUD_STYLE 5
   #undef NRS_CLOUD_OCTAVES
   #define NRS_CLOUD_OCTAVES 5.0
@@ -207,11 +213,13 @@
 #endif
 
 #ifdef SILK_HORIZON_CLOUDS
+  #undef NRS_CLOUD_STYLE
   #define NRS_CLOUD_STYLE 6
   #undef NRS_CLOUD_OCTAVES
   #define NRS_CLOUD_OCTAVES 5.0
   #undef NRS_CIRRUS
   #define NRS_CIRRUS 0
+  #undef NRS_CLOUD_LAYER2
   #define NRS_CLOUD_LAYER2 0.55
 #endif
 
